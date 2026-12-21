@@ -63,8 +63,12 @@ The `Authorization` header consists of Basic + baseEncode64(clientId:clientSecre
 
 ##### Sample request to get tokens
 ```bash
-curl --location --request POST 'https://bifrost.deskera.com/oauth/token?grant_type=authorization_code&scope=read+write&code=0P2xhb' \
---header 'Authorization: Basic Y2xfcHViX2I5N2Q3MDI0ZmI4ZjQ5OGU4YmE0YjIwOTljMmRhMjAyOmNsX3ByaXZfNmZ'
+curl --location --request POST 'https://bifrost.deskera.com/oauth/token' \
+--header 'Authorization: Basic Y2xfcHViXzEyMzQ6Y2xfcHJpdl83NzIz' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'grant_type=authorization_code' \
+--data-urlencode 'scope=read write' \
+--data-urlencode 'code=0P2xhb'
 ```
 
 
@@ -76,8 +80,8 @@ curl --location --request POST 'https://bifrost.deskera.com/oauth/token?grant_ty
     "refresh_token": "fd4a88b6-5680-41fd-bf61-f9470604982c",
     "expires_in": 9,
     "scope": "read",
-    "deskera-token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEyNzQ3LCJ3ZWJzaXRlIjoiU2lu",
-    "deskera-refresh-token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEyNzQ3LCJ3ZWJzaXRlIjoiU2luZ2Fwb3JlIE9yZyIsImlzT3JnU2V0Ijp0cnVlLCJ1c2VyX25hbWUiOiIx",
+    "deskera-token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEwMDAxLCJ3ZWJzaXRlIjoiRXhhbXBsZSBPcmciLCJpc09yZ1NldCI6dHJ1ZSwidXNlcl9uYW1lIjoiMTAwMDA6MTAwMDEiLCJpc3MiOiJEZXNrZXJhIiwiZ2l2ZW5fbmFtZSI6IkV4YW1wbGUiLCJ1c2VySWQiOjEwMDAxLCJjbGllbnRfaWQiOiJjbF9wdWJfMTIzNCIsImV4cCI6MTcwMDAwMDAwMH0.EXAMPLE_SIGNATURE_NOT_A_REAL_TOKEN",
+    "deskera-refresh-token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEwMDAxLCJ3ZWJzaXRlIjoiRXhhbXBsZSBPcmciLCJpc09yZ1NldCI6dHJ1ZSwidXNlcl9uYW1lIjoiMTAwMDA6MTAwMDEiLCJpc3MiOiJEZXNrZXJhIiwiZ2l2ZW5fbmFtZSI6IkV4YW1wbGUiLCJ1c2VySWQiOjEwMDAxLCJjbGllbnRfaWQiOiJjbF9wdWJfMTIzNCIsImV4cCI6MTcwMDAwMDAwMH0.EXAMPLE_SIGNATURE_NOT_A_REAL_TOKEN",
     "email": "test-user@mailinator.com",
     "username": "My Org",
     "org": "Singapore Org"
@@ -90,7 +94,7 @@ The `deskera-token` is not a permanent token and might become invalid time to ti
 
 ```bash
 curl --location --request GET 'https://bifrost.deskera.com/v1/iam/token/app/validate' \
---header 'x-access-token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEyNzQ3LCJ3ZWJzaXRlIjoiU2luZ2Fwb3JlIE9yZyIsImlzT3J'
+--header 'x-access-token: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEwMDAxLCJ3ZWJzaXRlIjoiRXhhbXBsZSBPcmciLCJpc09yZ1NldCI6dHJ1ZSwidXNlcl9uYW1lIjoiMTAwMDA6MTAwMDEiLCJpc3MiOiJEZXNrZXJhIiwiZ2l2ZW5fbmFtZSI6IkV4YW1wbGUiLCJ1c2VySWQiOjEwMDAxLCJjbGllbnRfaWQiOiJjbF9wdWJfMTIzNCIsImV4cCI6MTcwMDAwMDAwMH0.EXAMPLE_SIGNATURE_NOT_A_REAL_TOKEN'
 ```
 
 A `200` response for the above API would mean that the token is still valid.
@@ -102,7 +106,7 @@ In case the token is invalid, the deskera token can be refreshed by using the be
 curl --location --request POST 'https://bifrost.deskera.com/v1/iam/auth/app/getrefreshtoken' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-    "refreshToken" : "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEyNzQ3LCJ3ZWJzaXRlIjoiU2luZ2Fwb3JlIE9yZyIsImlzT3JnU2V0Ijp0cnVlLCJ1c2V"
+    "refreshToken" : "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEwMDAxLCJ3ZWJzaXRlIjoiRXhhbXBsZSBPcmciLCJpc09yZ1NldCI6dHJ1ZSwidXNlcl9uYW1lIjoiMTAwMDA6MTAwMDEiLCJpc3MiOiJEZXNrZXJhIiwiZ2l2ZW5fbmFtZSI6IkV4YW1wbGUiLCJ1c2VySWQiOjEwMDAxLCJjbGllbnRfaWQiOiJjbF9wdWJfMTIzNCIsImV4cCI6MTcwMDAwMDAwMH0.EXAMPLE_SIGNATURE_NOT_A_REAL_TOKEN"
 }'
 ```
 
@@ -110,9 +114,9 @@ curl --location --request POST 'https://bifrost.deskera.com/v1/iam/auth/app/getr
 
 ```json
 {
-    "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEyNzQ3LCJ3ZWJzaXRlIjoiU2luZ2Fwb3JlIE9yZyIsImlzT3JnU2V0Ijp0cnVlLCJ1c2Vy",
-    "refreshToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEyNzQ3LCJ3ZWJzaXRlIjoiU2luZ2Fwb3JlIE9yZyIsImlzT3JnU2V0Ijp0cnVlLCJ1c2Vy",
-    "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEyNzQ3LCJ3ZWJzaXRlIjoiU2luZ2Fwb3JlIE9yZyIsImlzT3JnU2V0Ijp0cnVlLCJ1c2VyX",
+    "accessToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEwMDAxLCJ3ZWJzaXRlIjoiRXhhbXBsZSBPcmciLCJpc09yZ1NldCI6dHJ1ZSwidXNlcl9uYW1lIjoiMTAwMDA6MTAwMDEiLCJpc3MiOiJEZXNrZXJhIiwiZ2l2ZW5fbmFtZSI6IkV4YW1wbGUiLCJ1c2VySWQiOjEwMDAxLCJjbGllbnRfaWQiOiJjbF9wdWJfMTIzNCIsImV4cCI6MTcwMDAwMDAwMH0.EXAMPLE_SIGNATURE_NOT_A_REAL_TOKEN",
+    "refreshToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEwMDAxLCJ3ZWJzaXRlIjoiRXhhbXBsZSBPcmciLCJpc09yZ1NldCI6dHJ1ZSwidXNlcl9uYW1lIjoiMTAwMDA6MTAwMDEiLCJpc3MiOiJEZXNrZXJhIiwiZ2l2ZW5fbmFtZSI6IkV4YW1wbGUiLCJ1c2VySWQiOjEwMDAxLCJjbGllbnRfaWQiOiJjbF9wdWJfMTIzNCIsImV4cCI6MTcwMDAwMDAwMH0.EXAMPLE_SIGNATURE_NOT_A_REAL_TOKEN",
+    "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYW1Vc2VySWQiOjEwMDAxLCJ3ZWJzaXRlIjoiRXhhbXBsZSBPcmciLCJpc09yZ1NldCI6dHJ1ZSwidXNlcl9uYW1lIjoiMTAwMDA6MTAwMDEiLCJpc3MiOiJEZXNrZXJhIiwiZ2l2ZW5fbmFtZSI6IkV4YW1wbGUiLCJ1c2VySWQiOjEwMDAxLCJjbGllbnRfaWQiOiJjbF9wdWJfMTIzNCIsImV4cCI6MTcwMDAwMDAwMH0.EXAMPLE_SIGNATURE_NOT_A_REAL_TOKEN",
     "expiresIn": 0,
     "tokenType": "bearer",
     "emailVerified": false
