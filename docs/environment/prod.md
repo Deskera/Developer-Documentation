@@ -19,8 +19,12 @@ https://oauth-staging.deskera.xyz/?client_id=cl_pub_1234&scope=write&state=65921
 
 ##### Sample: 
 ```
-curl --location --request POST 'https://bifrost-us.deskera.com/oauth/token?grant_type=authorization_code&scope=read+write&code=0P2xhb' \
---header 'Authorization: Basic Y2xfcHViX2I5N2Q3MDI0ZmI4ZjQ5OGU4YmE0YjIwOTljMmRhMjAyOmNsX3ByaXZfNmZ'
+curl --location --request POST 'https://bifrost-us.deskera.com/oauth/token' \
+--header 'Authorization: Basic Y2xfcHViXzEyMzQ6Y2xfcHJpdl83NzIz' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'grant_type=authorization_code' \
+--data-urlencode 'scope=read write' \
+--data-urlencode 'code=0P2xhb'
 ```
 
 ## UI Urls
